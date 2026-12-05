@@ -5,6 +5,30 @@
                 ".read": "auth != null && auth.uid === $uid",
                 ".write": "auth != null && auth.uid === $uid"
             }
+        },
+        "inventarioCompartido": {
+            "productos": {
+                ".read": "auth != null",
+                ".write": "auth != null",
+                "$id": {
+                    ".validate": "newData.hasChildren(['nombre', 'categoria', 'precio', 'stock'])",
+                    "nombre": {
+                        ".validate": "newData.isString() && newData.val().length > 0 && newData.val().length <= 150"
+                    },
+                    "categoria": {
+                        ".validate": "newData.val() === 'Labiales' || newData.val() === 'Bases' || newData.val() === 'Sombras' || newData.val() === 'Rubores' || newData.val() === 'Máscaras'"
+                    },
+                    "precio": {
+                        ".validate": "newData.isNumber() && newData.val() >= 0"
+                    },
+                    "stock": {
+                        ".validate": "newData.isNumber() && newData.val() >= 0 && newData.val() % 1 === 0"
+                    },
+                    "$other": {
+                        ".validate": false
+                    }
+                }
+            }
         }
     }
 }
