@@ -1,0 +1,9 @@
+BELLA BEAUTY V4 - Firebase Realtime Database REST
+1. Descomprime en C:/xampp/htdocs.
+2. En Firebase Console crea un proyecto y una Realtime Database en modo bloqueado.
+3. En Authentication habilita el proveedor Anónimo.
+4. En Realtime Database > Reglas pega reglas.json y publica (en un proyecto nuevo dedicado a esta práctica).
+5. En Configuración del proyecto registra una app web y copia apiKey. Copia también la URL de Realtime Database.
+6. Pega ambos valores en front/js/firebase.js.
+7. Enciende Apache y abre http://localhost/bella-beauty-v4/front/.
+No requiere MySQL ni PHP. Cada navegador conserva su sesión anónima y su propio inventario; borrar datos del navegador puede impedir recuperar ese inventario. No uses datos sensibles. Requiere internet. Para AwardSpace sube front y abre index.html; la sesión local será distinta.
